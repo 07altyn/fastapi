@@ -64,21 +64,3 @@ async def update_player(player_id: int, update_params: schema.Player, db: Sessio
 
     updated_player = player_query.first()
     return [updated_player]
-
-
-@app.put("/player/{player_id}",
-         status_code=status.HTTP_202_ACCEPTED,
-         response_model=List[Player])
-async def update_player(player_id: int, update_params: schema.Player, db: Session = Depends(get_db)):
-    player_query = db.query(FootballPlayer).filter(models.FootballPlayer.id == player_id)
-    player = player_query.first()
-
-    if player is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
-                            detail="Please check again")
-
-    player_query.update(update_params.model_dump(), synchronize_session=False)
-    db.commit()
-
-    updated_player = player_query.first()
-    return [updated_player]
