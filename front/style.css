@@ -1,0 +1,48 @@
+selector {
+    property: value; /* a declaration */
+    another-property: value;
+}
+
+/* type — targets all <p> tags */
+p {
+    color: blue;
+}
+
+/* class — targets class="card" */
+.card {
+    background: white;
+}
+
+/* id — targets id="header" */
+#header {
+    font-size: 24px;
+}
+
+/* multiple selectors */
+h1, h2, h3 {
+    font-weight: bold;
+}
+
+/* descendant: div inside .card */
+.card p {
+    color: gray;
+}
+
+/* direct child only */
+.card > p {
+    color: gray;
+}
+
+/* adjacent sibling */
+h1 + p {
+    margin-top: 0;
+}
+
+/* pseudo-class */
+button:hover {
+    opacity: 0.8;
+}
+
+li:first-child {
+    color: red;
+}
